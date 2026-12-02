@@ -82,7 +82,7 @@
       pos[i * 3] = rr * Math.sin(ph) * Math.cos(th); pos[i * 3 + 1] = rr * Math.sin(ph) * Math.sin(th) * 0.6; pos[i * 3 + 2] = rr * Math.cos(ph) - 4;
     }
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xbcd2ff, size: 0.035, transparent: true, opacity: 0.7, depthWrite: false }));
+    const dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x193b61, size: 0.03, transparent: true, opacity: 0.35, depthWrite: false }));
     scene.add(dust);
 
     function size() {
@@ -347,25 +347,32 @@
     } catch { msg.textContent = 'No se pudo guardar. Intenta otra vez.'; }
   });
 
-  /* ---------------- Intro: contador (una vez por visita) ---------------- */
+  /* ---------------- Puerta ENTER (una vez por visita) ---------------- */
+  let gateRedes = () => {};
   function intro() {
     let seen = false;
-    try { seen = sessionStorage.getItem('rr-intro') === '1'; sessionStorage.setItem('rr-intro', '1'); } catch { /* sin almacenamiento */ }
-    if (seen || reduced) return;
-    const el = $('#intro'), n = $('#intro-n'), bar = $('#intro-bar');
+    try { seen = sessionStorage.getItem('rr-gate') === '1'; } catch { /* sin almacenamiento */ }
+    const el = $('#gate'), n = $('#g-n'), btn = $('#g-enter');
+    if (seen) { el.hidden = true; return; }
+    $('#g-year').textContent = new Date().getFullYear();
+    const ig = STORE.instagram && STORE.instagram !== 'https://instagram.com/' ? STORE.instagram : '';
+    gateRedes = () => { $('#g-redes').innerHTML = [
+      ig && `<a href="${esc(ig)}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>`,
+      STORE.whatsapp && `<a href="https://wa.me/${esc(waNumber(STORE.whatsapp))}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm5.3 13.3c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.8a12 12 0 0 1-4.6-4.1c-.4-.5-1-1.5-1-2.8s.7-2 1-2.3c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>`,
+    ].filter(Boolean).join(''); };
     el.hidden = false;
     document.body.classList.add('locked');
-    let k = 0, done = false;
-    const finish = () => { if (done) return; done = true; el.classList.add('out'); document.body.classList.remove('locked'); setTimeout(() => { el.hidden = true; }, 950); };
-    setTimeout(finish, 2600); // en celulares lentos no se queda atorado
-    const step = () => {
-      k = Math.min(100, k + Math.ceil(Math.random() * 9));
-      n.textContent = String(k).padStart(3, '0');
-      bar.style.setProperty('--p', k / 100);
-      if (k < 100) return setTimeout(step, 38);
-      setTimeout(finish, 220);
-    };
-    step();
+    let k = 0;
+    const ready = () => { btn.disabled = false; n.textContent = 'Drop 01'; };
+    const step = () => { if (!btn.disabled) return; k = Math.min(100, k + Math.ceil(Math.random() * 8)); n.textContent = String(k).padStart(3, '0'); if (k < 100) setTimeout(step, 30); else ready(); };
+    if (reduced) ready(); else { step(); setTimeout(() => { if (btn.disabled) ready(); }, 2400); }
+    btn.addEventListener('click', () => {
+      try { sessionStorage.setItem('rr-gate', '1'); } catch { /* sin almacenamiento */ }
+      el.classList.add('out');
+      document.body.classList.remove('locked');
+      scrollTo(0, 0);
+      setTimeout(() => { el.hidden = true; }, reduced ? 0 : 950);
+    });
   }
 
   /* ---------------- Manifiesto: se ilumina palabra por palabra ---------------- */
@@ -415,12 +422,13 @@
       const none = !PRODUCTS.length;
       $('#soon').hidden = !none;
       if (none) { $('#empty').hidden = true; $('#gender').hidden = true; $('#filters').hidden = true; }
+      try { gateRedes(); } catch (err) { console.error(err); }
       launch();
       scratch();
       wall();
     },
   };
-  if (window.__rrCatalogDone) window.RR.afterCatalog();
   try { intro(); manifesto(); cursor(); } catch (err) { console.error(err); }
+  if (window.__rrCatalogDone) window.RR.afterCatalog();
   try { coin(); } catch (err) { console.error(err); $('#coin3d').hidden = true; $('#coin-fallback').hidden = false; }
 })();
