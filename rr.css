@@ -1,0 +1,122 @@
+/* =========================================================
+   RR Clothes: marca y secciones nuevas (sobre style.css)
+   ========================================================= */
+:root{--navy:#193b61;--navy-2:#0b1a2e;--navy-hi:#2d5a8e;--hielo:#9fc3ff;--rojo:#c0392b}
+.err-msg{color:var(--rojo)}
+.announce{background:var(--navy-2)}
+
+/* Marca en el header: logo + nombre */
+.rr-mark{display:flex;align-items:center;gap:10px}
+.rr-mark img{width:36px;height:36px;transition:filter .35s}
+.header.solid .rr-mark img{filter:brightness(0) saturate(100%) invert(18%) sepia(43%) saturate(1180%) hue-rotate(186deg) brightness(92%)}
+@media (max-width:520px){.rr-mark span{display:none}}
+
+/* ---------- Portada con moneda 3D ---------- */
+.rr-hero{background:radial-gradient(ellipse at 50% 52%,#1d3d66 0%,#0e1f38 45%,#050a12 82%);color:#fff;touch-action:pan-y}
+.rr-rows{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:1.6vh;pointer-events:none;user-select:none}
+.rr-row{margin:0;white-space:nowrap;font-family:var(--display);text-transform:uppercase;font-size:clamp(64px,14vw,210px);line-height:.86;letter-spacing:-.01em}
+.rr-row span{display:inline-block;padding-right:.3em}
+.rr-row.a{color:transparent;-webkit-text-stroke:1.5px rgba(159,195,255,.2)}
+.rr-row.b{color:rgba(255,255,255,.05)}
+@media (prefers-reduced-motion:no-preference){
+  .rr-row.a span{animation:rr-left 40s linear infinite}
+  .rr-row.b span{animation:rr-right 46s linear infinite}
+}
+@keyframes rr-left{to{transform:translateX(-100%)}}
+@keyframes rr-right{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.coin3d{position:absolute;inset:0;z-index:1;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.coin3d.grab{cursor:grabbing}
+.coin-fallback{position:absolute;z-index:1;left:50%;top:44%;width:min(340px,62vw);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.rr-hero .hero-foot{z-index:3;pointer-events:none}
+.rr-hero .hero-foot>*{pointer-events:auto}
+.rr-hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+/* ---------- Próximo drop ---------- */
+.launch{background:var(--navy);color:#fff;padding:56px var(--pad);display:grid;justify-items:center;text-align:center;gap:14px}
+.launch-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--hielo)}
+.launch h2{font-size:clamp(48px,11vw,140px)}
+.launch-note{max-width:44ch;opacity:.85}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(560px,100%);margin:8px 0 6px}
+.countdown div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 4px;display:grid;gap:2px}
+.countdown b{font-family:var(--display);font-weight:400;font-size:clamp(34px,8vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.countdown span{font-size:12px;opacity:.7}
+.notify{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(560px,100%)}
+.notify input{flex:1 1 180px;min-width:0;height:50px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:0 18px;font:inherit}
+.notify input::placeholder{color:rgba(255,255,255,.6)}
+.notify-msg{min-height:1.4em;font-weight:600}
+
+/* ---------- Rasca y gana ---------- */
+.scratch{padding:64px var(--pad);display:grid;gap:22px;justify-items:center;text-align:center;background:var(--stage)}
+.scratch h2{font-size:clamp(46px,10vw,110px)}
+.scratch-copy p{color:var(--grey);max-width:38ch;margin:6px auto 0}
+.scratch-card{position:relative;width:min(420px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 24px 50px -24px rgba(11,26,46,.7);user-select:none}
+.scratch-prize{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.sp-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.scratch-prize b{font-family:var(--display);font-weight:400;font-size:clamp(46px,12vw,72px);line-height:1}
+#sp-code{font-weight:600;letter-spacing:.08em}
+#scratch-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}
+#scratch-canvas.gone{opacity:0;pointer-events:none}
+.scratch-msg{min-height:1.4em;font-weight:600;max-width:44ch}
+
+/* ---------- Pared de la banda ---------- */
+.wall{padding:64px var(--pad);max-width:1720px;margin:0 auto}
+.wall-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.wall-head h2{font-size:clamp(46px,10vw,110px)}
+.wall-head p{color:var(--grey);max-width:40ch;margin-top:6px}
+.wall-grid{columns:2 160px;column-gap:10px}
+@media (min-width:900px){.wall-grid{columns:4 220px;column-gap:14px}}
+.wall-item{break-inside:avoid;margin:0 0 10px;position:relative;border-radius:14px;overflow:hidden;background:var(--stage)}
+.wall-item img{width:100%;height:auto;display:block}
+.wall-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.wall-item figcaption span{opacity:.8}
+.wall-empty{color:var(--grey)}
+
+/* ---------- Diálogos chicos (talla, foto) ---------- */
+.sheet.sizehelp,.sheet.wall-dlg{width:min(480px,100vw);height:auto;max-height:100dvh;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0}
+@media (min-width:700px){.sheet.sizehelp,.sheet.wall-dlg{margin:auto;border-radius:20px}}
+.sh-body{display:grid;gap:14px;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sh-body h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;padding-right:48px}
+.sh-body label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.sh-body label small{font-weight:400;color:var(--grey)}
+.sh-body input[type=number],.sh-body input:not([type]),.sh-body input[type=text]{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff;min-width:0}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sh-fit{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sh-fit legend{font-size:13px;font-weight:600;margin-bottom:8px}
+.sh-fit label{position:relative}
+.sh-fit input{position:absolute;opacity:0}
+.sh-fit span{display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}
+.sh-fit input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sh-fit input:focus-visible+span{outline:2px solid var(--navy);outline-offset:2px}
+.sh-result{text-align:center;display:grid;gap:8px;justify-items:center}
+.sh-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.sh-size{font-size:84px;line-height:.9;color:var(--navy)}
+.sizehelp-btn{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px dashed var(--navy);border-radius:12px;color:var(--navy);font-weight:600;font-size:14px;background:transparent}
+.sizehelp-btn span{font-weight:400;font-size:12px;color:var(--grey)}
+.wall-pick{position:relative;display:grid;place-items:center;min-height:180px;border:1.5px dashed var(--line);border-radius:14px;overflow:hidden;cursor:pointer;color:var(--grey);text-align:center;padding:12px}
+.wall-pick img{width:100%;max-height:280px;object-fit:contain}
+.wall-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.check{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px;font-weight:400!important}
+.check input{margin-top:3px}
+
+/* ---------- Ficha: edición numerada y personalización ---------- */
+.edition{display:grid;gap:6px;margin-top:-4px}
+.edition p{font-size:13px}
+.edition strong{color:var(--navy);font-size:15px}
+.ed-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.ed-bar i{display:block;height:100%;background:var(--navy);transform-origin:left}
+.custom{display:grid;gap:8px}
+.custom input{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 15px var(--body);letter-spacing:.08em;text-transform:uppercase;min-width:0}
+.custom-prev{--shirt:#1d1c1a;position:relative;height:170px;border-radius:14px;background:var(--stage);display:grid;place-items:center;overflow:hidden}
+.custom-prev:before{content:'';position:absolute;width:190px;height:170px;top:16px;background:var(--shirt);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cpath d='M58 6l24-6c4 10 32 10 36 0l24 6 52 30-16 36-24-10v118H46V62L22 72 6 36z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cpath d='M58 6l24-6c4 10 32 10 36 0l24 6 52 30-16 36-24-10v118H46V62L22 72 6 36z'/%3E%3C/svg%3E") center/contain no-repeat}
+.custom-prev span{position:relative;z-index:1;margin-top:6px;max-width:150px;font-family:var(--display);text-transform:uppercase;font-size:28px;line-height:1;text-align:center;color:#fff;mix-blend-mode:difference;overflow-wrap:anywhere}
+.custom-prev.empty span{opacity:.35}
+.custom-prev:after{content:'Espalda';position:absolute;top:10px;left:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+
+/* ---------- Bolsa: cupón ---------- */
+.coupon-form{display:flex;gap:8px;margin:6px 0}
+.coupon-form input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font:600 14px var(--body);text-transform:uppercase;letter-spacing:.06em}
+.coupon-form .btn{min-height:46px;padding:0 18px;background:var(--ink);color:#fff}
+.coupon-on .rm{margin-left:6px;font-size:12px}
+.soon{font-size:16px}

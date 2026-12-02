@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <title>RR Clothes · Streetwear</title>
+  <meta name="description" content="Streetwear de edición limitada. Arma tu fit, personaliza tu prenda y pide por WhatsApp con envío a todo México.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RR Clothes">
+  <meta property="og:title" content="RR Clothes">
+  <meta property="og:description" content="Streetwear de edición limitada. Pide por WhatsApp.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="rr.css?v=1">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="config.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="rr.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#tienda">Saltar a la tienda</a>
+
+  <p class="announce" id="announce">Envío gratis en pedidos desde <b data-free-shipping>$1,500</b></p>
+
+  <header class="header" id="header">
+    <nav class="nav" aria-label="Principal">
+      <a href="#drop" data-nav-drop hidden>Destacados</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#fit">Arma tu fit</a>
+      <a href="#banda">La banda</a>
+    </nav>
+    <a href="#inicio" class="wordmark rr-mark" aria-label="RR Clothes, inicio"><img src="assets/logo-white.png" alt="" width="40" height="40"><span data-store-name>RR Clothes</span></a>
+    <div class="actions">
+      <button class="act" id="search-open" type="button" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+        <span class="act-label">Buscar</span>
+      </button>
+      <button class="act" id="bag-open" type="button" aria-label="Abrir bolsa, 0 artículos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="act-label">Bolsa</span>
+        <span class="count" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PORTADA: el logo en moneda 3D, se gira con el dedo -->
+    <section class="hero rr-hero" id="inicio" aria-labelledby="hero-title">
+      <div class="rr-rows" aria-hidden="true">
+        <p class="rr-row a"><span>RR Clothes · Streetwear · RR Clothes · Streetwear · </span><span>RR Clothes · Streetwear · RR Clothes · Streetwear · </span></p>
+        <p class="rr-row b"><span>Edición limitada · Hecho para la calle · Edición limitada · Hecho para la calle · </span><span>Edición limitada · Hecho para la calle · Edición limitada · Hecho para la calle · </span></p>
+        <p class="rr-row a"><span>RR · RR · RR · RR · RR · RR · RR · RR · </span><span>RR · RR · RR · RR · RR · RR · RR · RR · </span></p>
+      </div>
+      <canvas class="coin3d" id="coin3d" role="img" aria-label="Logo de RR Clothes en 3D. Arrástralo para girarlo."></canvas>
+      <img class="coin-fallback" id="coin-fallback" src="assets/logo-white.png" alt="RR Clothes" width="700" height="700" hidden>
+      <h1 class="sr-only" id="hero-title">RR Clothes · Streetwear</h1>
+      <div class="hero-foot">
+        <p class="rr-hint" aria-hidden="true">↺ Gíralo con el dedo</p>
+        <p>Streetwear de edición limitada. Cuando se acaba un drop, no regresa.</p>
+        <a class="btn btn-light" href="#tienda">Ver la tienda</a>
+      </div>
+    </section>
+
+    <!-- PRÓXIMO DROP: cuenta regresiva y lista de "Avísame" (se configura en /admin → Promos) -->
+    <section class="launch" id="lanzamiento" aria-labelledby="launch-title" hidden>
+      <p class="launch-kicker">Próximo drop</p>
+      <h2 class="display" id="launch-title">Drop</h2>
+      <p class="launch-note" id="launch-note" hidden></p>
+      <div class="countdown" role="timer" aria-live="off">
+        <div><b id="cd-d">00</b><span>días</span></div>
+        <div><b id="cd-h">00</b><span>horas</span></div>
+        <div><b id="cd-m">00</b><span>min</span></div>
+        <div><b id="cd-s">00</b><span>seg</span></div>
+      </div>
+      <form class="notify" id="notify" novalidate>
+        <label class="sr-only" for="n-name">Tu nombre</label>
+        <input id="n-name" placeholder="Tu nombre" autocomplete="name" maxlength="60" required>
+        <label class="sr-only" for="n-contact">WhatsApp o correo</label>
+        <input id="n-contact" placeholder="WhatsApp o correo" autocomplete="email" maxlength="80" required>
+        <button class="btn btn-light" type="submit" id="n-btn">Avísame</button>
+      </form>
+      <p class="notify-msg" id="notify-msg" role="status"></p>
+    </section>
+
+    <!-- DESTACADOS: la prenda al frente, su nombre gigante detrás -->
+    <section class="showcase" id="drop" aria-labelledby="drop-title" hidden>
+      <div class="sc-pin">
+        <header class="sc-head">
+          <h2 id="drop-title">Destacados</h2>
+          <p class="sc-count" aria-hidden="true"><span id="sc-now">01</span> / <span id="sc-total">04</span></p>
+        </header>
+        <div class="sc-track" id="sc-track" tabindex="0" aria-label="Prendas destacadas, desliza para ver más"></div>
+        <div class="sc-dots" id="sc-dots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="mq-inner" id="mq"></div></div>
+
+    <!-- TIENDA -->
+    <section class="shop" id="tienda" aria-labelledby="shop-title">
+      <div class="shop-head">
+        <h2 id="shop-title" class="display">La tienda</h2>
+        <div class="gender" role="group" aria-label="Hombre o mujer" id="gender" hidden></div>
+        <div class="filters" role="group" aria-label="Filtrar por categoría" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nada coincide con “<span id="empty-q"></span>”. <button type="button" id="clear-search">Ver toda la tienda</button></p>
+      <p class="empty soon" id="soon" hidden>El Drop 01 está por salir. Apúntate abajo para que te avisemos.</p>
+    </section>
+
+    <!-- RASCA Y GANA (cupones en /admin → Promos) -->
+    <section class="scratch" id="rasca" aria-labelledby="scratch-title" hidden>
+      <div class="scratch-copy">
+        <h2 id="scratch-title" class="display">Rasca y gana</h2>
+        <p>Raspa la tarjeta con el dedo. Lo que salga se aplica solo a tu bolsa.</p>
+      </div>
+      <div class="scratch-card" id="scratch-card">
+        <div class="scratch-prize" id="scratch-prize" aria-live="polite"><span class="sp-kicker">Tu premio</span><b id="sp-value">?</b><span id="sp-code"></span></div>
+        <canvas id="scratch-canvas" aria-label="Tarjeta para raspar"></canvas>
+      </div>
+      <p class="scratch-msg" id="scratch-msg"></p>
+    </section>
+
+    <!-- ARMA TU FIT -->
+    <section class="fit" id="fit" aria-labelledby="fit-title">
+      <div class="fit-copy">
+        <h2 id="fit-title" class="display">Arma tu fit</h2>
+        <p>Elige gorra, prenda de arriba, capa y pantalón. Si te llevas 3 piezas o más juntas, pagas <b data-fit-discount>10%</b> menos.</p>
+      </div>
+      <div class="fit-stage" id="fit-stage" aria-live="polite">
+        <img class="fl fl-cap" alt="" data-slot="cap">
+        <img class="fl fl-top" alt="" data-slot="top">
+        <img class="fl fl-layer" alt="" data-slot="layer">
+        <img class="fl fl-bottom" alt="" data-slot="bottom">
+      </div>
+      <div class="fit-panel">
+        <fieldset class="fit-row"><legend>Gorra</legend><div class="fit-opts" data-slot="cap"></div></fieldset>
+        <fieldset class="fit-row"><legend>Arriba</legend><div class="fit-opts" data-slot="top"></div></fieldset>
+        <fieldset class="fit-row"><legend>Capa</legend><div class="fit-opts" data-slot="layer"></div></fieldset>
+        <fieldset class="fit-row"><legend>Abajo</legend><div class="fit-opts" data-slot="bottom"></div></fieldset>
+        <fieldset class="fit-row"><legend>Tu talla</legend><div class="sizes" id="fit-sizes"></div></fieldset>
+        <fieldset class="fit-row" hidden><legend>Talla de pantalón</legend><div class="sizes" id="fit-sizes2"></div></fieldset>
+        <div class="fit-total">
+          <div><span id="fit-count">3 piezas</span><s id="fit-was"></s></div>
+          <strong id="fit-price">$0</strong>
+        </div>
+        <div class="fit-actions">
+          <button class="btn btn-ghost-light" id="fit-shuffle" type="button">Sorpréndeme</button>
+          <button class="btn btn-dark" id="fit-add" type="button">Agregar el fit a la bolsa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARED DE LA BANDA: fotos de clientes, se publican cuando el admin las aprueba -->
+    <section class="wall" id="banda" aria-labelledby="wall-title">
+      <header class="wall-head">
+        <div>
+          <h2 id="wall-title" class="display">La banda</h2>
+          <p>Así se ve RR en la calle. Sube tu foto usando tu prenda y sal en la pared.</p>
+        </div>
+        <button class="btn btn-dark" type="button" id="wall-open">Subir mi foto</button>
+      </header>
+      <div class="wall-grid" id="wall-grid"></div>
+      <p class="wall-empty" id="wall-empty" hidden>Todavía no hay fotos. La tuya puede ser la primera.</p>
+    </section>
+
+    <!-- INFO -->
+    <section class="info" aria-label="Cómo comprar">
+      <div><h3>Pides por WhatsApp</h3><p>Agrega a tu bolsa y envía el pedido. Te confirmamos existencias y forma de pago en el chat.</p></div>
+      <div><h3>Envíos a todo México</h3><p>Gratis desde <span data-free-shipping>$1,500</span>. Te mandamos la guía en cuanto sale tu paquete.</p></div>
+      <div><h3>Cambios de talla</h3><p>Si no te quedó, la cambias dentro de los primeros 15 días con la etiqueta puesta. Las prendas personalizadas no tienen cambio.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#" id="wa-link" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" id="ig-link" target="_blank" rel="noopener">Instagram</a>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+    <p class="footer-mark" aria-hidden="true" data-store-name>RR Clothes</p>
+    <p class="footer-legal">© <span id="year"></span> <span data-store-name>RR Clothes</span>. Hecho en México.</p>
+  </footer>
+
+  <!-- PRODUCTO -->
+  <dialog class="sheet product" id="product" aria-labelledby="p-name">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="p-wrap" id="p-body"></div>
+  </dialog>
+
+  <!-- ¿QUÉ TALLA SOY? -->
+  <dialog class="sheet sizehelp" id="sizehelp" aria-labelledby="sh-title">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <form class="sh-body" id="sh-form" novalidate>
+      <h2 id="sh-title">¿Qué talla soy?</h2>
+      <p class="fine">Es un cálculo aproximado para corte oversize. Revisa también la guía de tallas de la prenda.</p>
+      <div class="sh-two">
+        <label>Estatura <small>(cm)</small><input id="sh-h" type="number" inputmode="numeric" min="130" max="215" placeholder="172" required></label>
+        <label>Peso <small>(kg)</small><input id="sh-w" type="number" inputmode="numeric" min="35" max="180" placeholder="70" required></label>
+      </div>
+      <fieldset class="sh-fit"><legend>¿Cómo te gusta que te quede?</legend>
+        <label><input type="radio" name="sh-fit" value="-1"><span>Ajustada</span></label>
+        <label><input type="radio" name="sh-fit" value="0" checked><span>Normal</span></label>
+        <label><input type="radio" name="sh-fit" value="1"><span>Holgada</span></label>
+      </fieldset>
+      <button class="btn btn-dark btn-wide" type="submit">Calcular mi talla</button>
+      <div class="sh-result" id="sh-result" aria-live="polite" hidden></div>
+    </form>
+  </dialog>
+
+  <!-- SUBIR FOTO A LA PARED -->
+  <dialog class="sheet wall-dlg" id="wall-dlg" aria-labelledby="wd-title">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <form class="sh-body" id="wall-form" novalidate>
+      <h2 id="wd-title">Sube tu foto</h2>
+      <label class="wall-pick" id="wall-pick"><span id="wall-pick-txt">Toca para elegir tu foto</span><img id="wall-prev" alt="" hidden><input type="file" id="wall-file" accept="image/*" required></label>
+      <label>Tu nombre<input id="wall-name" maxlength="40" required autocomplete="given-name"></label>
+      <label>Tu Instagram <small>(opcional)</small><input id="wall-ig" maxlength="40" placeholder="@tuusuario" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="wall-ok" required> Acepto que RR Clothes publique esta foto en su página.</label>
+      <p class="fine err-msg" id="wall-err" role="alert"></p>
+      <button class="btn btn-dark btn-wide" type="submit" id="wall-send">Enviar foto</button>
+      <p class="fine">Revisamos cada foto antes de publicarla.</p>
+    </form>
+  </dialog>
+
+  <!-- BOLSA -->
+  <dialog class="drawer" id="bag" aria-labelledby="bag-title">
+    <div class="drawer-head">
+      <h2 id="bag-title">Tu bolsa <span id="bag-n"></span></h2>
+      <button class="x" type="button" data-close aria-label="Cerrar bolsa">×</button>
+    </div>
+    <div class="ship" id="ship"></div>
+    <div class="bag-lines" id="bag-lines"></div>
+    <div class="bag-foot" id="bag-foot"></div>
+  </dialog>
+
+  <!-- BÚSQUEDA -->
+  <dialog class="search" id="search" aria-labelledby="search-label">
+    <div class="search-bar">
+      <label id="search-label" for="q" class="sr-only">Buscar en la tienda</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="q" type="search" placeholder="Hoodie, negro, gorra…" autocomplete="off" enterkeyhint="search">
+      <button class="x x-inline" type="button" data-close aria-label="Cerrar búsqueda">×</button>
+    </div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </dialog>
+
+  <button class="bagbar" id="bagbar" type="button" hidden>
+    <span class="bb-thumbs" id="bb-thumbs" aria-hidden="true"></span>
+    <span class="bb-text" id="bb-text">Tu bolsa</span>
+    <span class="bb-go">Ver bolsa</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
