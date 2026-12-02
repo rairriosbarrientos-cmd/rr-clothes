@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1a2e">
+  <meta name="theme-color" content="#06090f">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <title>RR Clothes · Streetwear</title>
@@ -21,13 +21,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap">
   <link rel="stylesheet" href="style.css?v=1">
-  <link rel="stylesheet" href="rr.css?v=1">
+  <link rel="stylesheet" href="rr.css?v=2">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="config.js?v=1" defer></script>
   <script src="app.js?v=1" defer></script>
-  <script src="rr.js?v=1" defer></script>
+  <script src="rr.js?v=2" defer></script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true" hidden><img src="assets/logo-white.png" alt="" width="110" height="110"><b id="intro-n">000</b><i id="intro-bar"></i></div>
+  <div class="cur" id="cur" aria-hidden="true"></div>
   <a class="skip" href="#tienda">Saltar a la tienda</a>
 
   <p class="announce" id="announce">Envío gratis en pedidos desde <b data-free-shipping>$1,500</b></p>
@@ -65,10 +67,22 @@
       <img class="coin-fallback" id="coin-fallback" src="assets/logo-white.png" alt="RR Clothes" width="700" height="700" hidden>
       <h1 class="sr-only" id="hero-title">RR Clothes · Streetwear</h1>
       <div class="hero-foot">
-        <p class="rr-hint" aria-hidden="true">↺ Gíralo con el dedo</p>
-        <p>Streetwear de edición limitada. Cuando se acaba un drop, no regresa.</p>
-        <a class="btn btn-light" href="#tienda">Ver la tienda</a>
+        <div>
+          <p class="rr-hint" aria-hidden="true">↺ Gíralo con el dedo</p>
+          <p class="rr-title" aria-hidden="true">Street fashion,<br><em>tu estilo.</em></p>
+        </div>
+        <div class="rr-cta">
+          <a class="btn btn-light" href="#tienda">Ver la tienda</a>
+          <a class="btn btn-ghost-dark" href="#banda">La banda</a>
+        </div>
       </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <!-- MANIFIESTO: las palabras se iluminan al bajar -->
+    <section class="manif" aria-label="Manifiesto">
+      <p class="kick">// Manifiesto</p>
+      <p class="manif-t" id="manif-t">No seguimos tendencias. <em>Las hacemos.</em> Hecho para la calle, hecho para ti.</p>
     </section>
 
     <!-- PRÓXIMO DROP: cuenta regresiva y lista de "Avísame" (se configura en /admin → Promos) -->
@@ -115,7 +129,20 @@
       </div>
       <div class="grid" id="grid"></div>
       <p class="empty" id="empty" hidden>Nada coincide con “<span id="empty-q"></span>”. <button type="button" id="clear-search">Ver toda la tienda</button></p>
-      <p class="empty soon" id="soon" hidden>El Drop 01 está por salir. Apúntate abajo para que te avisemos.</p>
+      <div class="teaser" id="soon" hidden>
+        <p class="tk">Drop 01</p>
+        <h3 class="display">Próxima&shy;mente</h3>
+        <p>Piezas de edición limitada. Apúntate y te avisamos primero por WhatsApp o correo.</p>
+        <div class="ghosts" aria-hidden="true"><div>01</div><div>02</div><div>03</div></div>
+        <form class="notify" id="notify2" novalidate>
+          <label class="sr-only" for="n2-name">Tu nombre</label>
+          <input id="n2-name" placeholder="Tu nombre" autocomplete="name" maxlength="60" required>
+          <label class="sr-only" for="n2-contact">WhatsApp o correo</label>
+          <input id="n2-contact" placeholder="WhatsApp o correo" autocomplete="email" maxlength="80" required>
+          <button class="btn btn-light" type="submit">Avísame</button>
+        </form>
+        <p class="notify-msg" id="notify2-msg" role="status"></p>
+      </div>
     </section>
 
     <!-- RASCA Y GANA (cupones en /admin → Promos) -->

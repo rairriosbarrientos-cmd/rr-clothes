@@ -60,7 +60,7 @@ const available = (p, c) => p.sizes.filter(s => !isOut(p, c, s));
 /* =========================================================
    Color dominante de cada prenda (tiñe destacados y ficha)
    ========================================================= */
-const PAPER = [245, 245, 243];
+const PAPER = [8, 12, 20]; // fondo oscuro de RR
 const tintCache = new Map();
 const mix = (a, b, t) => a.map((v, i) => Math.round(v * (1 - t) + b[i] * t));
 const rgb = c => `rgb(${c[0]} ${c[1]} ${c[2]})`;
@@ -91,9 +91,9 @@ function tintOf(url) {
   tintCache.set(url, job);
   return job;
 }
-const stageTint = c => rgb(mix(c, PAPER, lum(c) < 0.25 ? 0.72 : 0.8));
+const stageTint = c => rgb(mix(c, PAPER, lum(c) < 0.25 ? 0.6 : 0.78));
 /* Letras: sombra más profunda del color para que la prenda resalte encima */
-const wordTint = c => rgb(lum(c) < 0.16 ? c : mix(c, [0, 0, 0], lum(c) > 0.6 ? 0.34 : 0.58));
+const wordTint = c => rgb(mix(c, [238, 242, 247], lum(c) < 0.3 ? 0.3 : 0.12));
 
 /* =========================================================
    Carga del catálogo (Supabase → respaldo)

@@ -111,7 +111,7 @@
     function draw() {
       group.rotation.y = rotY; group.rotation.x = tiltX;
       const pr = Math.min(1, scrollY / innerHeight);
-      group.position.y = (innerWidth < 700 ? 0.9 : 0.2) + pr * 2;
+      group.position.y = (innerWidth < 700 ? 1.7 : 0.35) + pr * 2;
       dust.rotation.y += 0.0006;
       r.render(scene, cam);
     }
@@ -333,15 +333,94 @@
     btn.disabled = false; btn.textContent = 'Enviar foto';
   });
 
+  /* ---------------- Avísame desde la tienda vacía ---------------- */
+  $('#notify2').addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('#n2-name').value.trim(), contact = $('#n2-contact').value.trim(), msg = $('#notify2-msg');
+    if (!name || contact.length < 3) { msg.textContent = 'Escribe tu nombre y tu WhatsApp o correo.'; return; }
+    try {
+      const r = await fetch(api('/rest/v1/rr_waitlist'), { method: 'POST', headers: headers({ 'Content-Type': 'application/json', Prefer: 'return=minimal' }),
+        body: JSON.stringify({ name: name.slice(0, 60), contact: contact.slice(0, 80), drop_name: (STORE.dropName || 'Drop 01').slice(0, 40) }) });
+      if (!r.ok) throw new Error(r.status);
+      $('#notify2').hidden = true;
+      msg.textContent = `Listo, ${name}. Eres de los primeros en saber.`;
+    } catch { msg.textContent = 'No se pudo guardar. Intenta otra vez.'; }
+  });
+
+  /* ---------------- Intro: contador (una vez por visita) ---------------- */
+  function intro() {
+    let seen = false;
+    try { seen = sessionStorage.getItem('rr-intro') === '1'; sessionStorage.setItem('rr-intro', '1'); } catch { /* sin almacenamiento */ }
+    if (seen || reduced) return;
+    const el = $('#intro'), n = $('#intro-n'), bar = $('#intro-bar');
+    el.hidden = false;
+    document.body.classList.add('locked');
+    let k = 0, done = false;
+    const finish = () => { if (done) return; done = true; el.classList.add('out'); document.body.classList.remove('locked'); setTimeout(() => { el.hidden = true; }, 950); };
+    setTimeout(finish, 2600); // en celulares lentos no se queda atorado
+    const step = () => {
+      k = Math.min(100, k + Math.ceil(Math.random() * 9));
+      n.textContent = String(k).padStart(3, '0');
+      bar.style.setProperty('--p', k / 100);
+      if (k < 100) return setTimeout(step, 38);
+      setTimeout(finish, 220);
+    };
+    step();
+  }
+
+  /* ---------------- Manifiesto: se ilumina palabra por palabra ---------------- */
+  function manifesto() {
+    const box = $('#manif-t');
+    const words = [];
+    [...box.childNodes].forEach(node => {
+      const out = node.nodeType === 1;
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
+        const sp = document.createElement('span'); sp.className = 'w' + (out ? ' out' : ''); sp.textContent = w; frag.appendChild(sp); words.push(sp);
+      });
+      box.replaceChild(frag, node);
+    });
+    const paint = () => {
+      const r = box.getBoundingClientRect();
+      const p = reduced ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
+      const on = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < on));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+    paint();
+  }
+
+  /* ---------------- Cursor propio ---------------- */
+  function cursor() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const c = $('#cur');
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = e.clientX; ty = e.clientY; } }, { passive: true });
+    const loop = () => { x += (tx - x) * 0.22; y += (ty - y) * 0.22; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); };
+    loop();
+    document.addEventListener('pointerover', e => {
+      const card = e.target.closest('.card-open,.sc-open');
+      const link = e.target.closest('a,button,input,select,label');
+      const coinEl = e.target.closest('#coin3d');
+      c.classList.toggle('big', !!card || !!coinEl);
+      c.classList.toggle('link', !card && !coinEl && !!link);
+      c.textContent = card ? 'VER' : coinEl ? 'GIRA' : '';
+    });
+  }
+
   /* ---------------- Arranque ---------------- */
   window.RR = {
     afterCatalog() {
-      $('#soon').hidden = PRODUCTS.length > 0;
+      const none = !PRODUCTS.length;
+      $('#soon').hidden = !none;
+      if (none) { $('#empty').hidden = true; $('#gender').hidden = true; $('#filters').hidden = true; }
       launch();
       scratch();
       wall();
     },
   };
   if (window.__rrCatalogDone) window.RR.afterCatalog();
+  try { intro(); manifesto(); cursor(); } catch (err) { console.error(err); }
   try { coin(); } catch (err) { console.error(err); $('#coin3d').hidden = true; $('#coin-fallback').hidden = false; }
 })();
